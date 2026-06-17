@@ -1,18 +1,18 @@
-# Implementacion de Series de Tiempo Bayesianas PSU -> PAES
+# Implementación de Series de Tiempo Bayesianas en R
 
-Este repositorio contiene material teorico y practico desarrollado para la asignatura **Modelos Bayesianos en Machine Learning** de la carrera de Ingenieria Estadistica de la Universidad de Santiago de Chile (USACH), correspondiente al periodo Primavera 2025.
+Este repositorio contiene material teórico y práctico desarrollado para la asignatura **Modelos Bayesianos en Machine Learning** de la carrera de Ingeniería Estadística de la Universidad de Santiago de Chile (USACH), correspondiente al período Primavera 2025.
 
-El proyecto aborda el analisis bayesiano de series de tiempo a partir del caso **"El Legado de la PSU: Elicitacion de Priors Informativas para la Proyeccion de la PAES bajo Incertidumbre Estructural"**. Su objetivo es estudiar como transferir informacion historica desde una serie consolidada, asociada al interes de busqueda por la PSU, hacia una serie reciente, asociada al interes de busqueda por la PAES.
+El proyecto aborda el análisis bayesiano de series de tiempo a partir del caso **"El Legado de la PSU: Elicitación de Priors Informativas para la Proyección de la PAES bajo Incertidumbre Estructural"**. Su objetivo es estudiar cómo transferir información histórica desde una serie consolidada, asociada al interés de búsqueda por la PSU, hacia una serie reciente, asociada al interés de búsqueda por la PAES.
 
-El trabajo combina una parte teorica, orientada a explicar modelos autorregresivos, inferencia bayesiana, priors informativas, MCMC, JAGS e intervalos de credibilidad, con una parte practica implementada en R.
+El trabajo combina una parte teórica, orientada a explicar modelos autorregresivos, inferencia bayesiana, priors informativas, MCMC, JAGS e intervalos de credibilidad, con una parte práctica implementada en R.
 
 ## Informe del proyecto
 
-El informe es el documento central para comprender el problema, la metodologia, la implementacion y los resultados del proyecto:
+El informe es el documento central para comprender el problema, la metodología, la implementación y los resultados del proyecto:
 
 [Ver informe completo en PDF](./Informe_MBML_TMR_SF.pdf)
 
-Se recomienda revisarlo antes de ejecutar los scripts, ya que ahi se presenta el contexto de la transicion PSU-PAES, la motivacion bayesiana del trabajo, la elicitacion de priors informativas, la comparacion entre modelos y las principales conclusiones.
+Se recomienda revisarlo antes de ejecutar los scripts, ya que ahí se presenta el contexto de la transición PSU-PAES, la motivación bayesiana del trabajo, la elicitación de priors informativas, la comparación entre modelos y las principales conclusiones.
 
 ## Estructura del repositorio
 
@@ -34,16 +34,16 @@ Se recomienda revisarlo antes de ejecutar los scripts, ya que ahi se presenta el
 
 ## Contenido principal
 
-- `Bases de Datos/`: contiene los archivos CSV descargados desde Google Trends para los terminos PSU y PAES en Chile.
-- `Bibliografía/`: libros y material de apoyo sobre series de tiempo, inferencia bayesiana y modelos dinamicos.
-- `Scripts/`: codigos en R utilizados para la implementacion del proyecto.
-- `Scripts/Algunos Métodos numéricos para aprendizaje/`: scripts complementarios de metodos numericos revisados en el curso.
+- `Bases de Datos/`: contiene los archivos CSV descargados desde Google Trends para los términos PSU y PAES en Chile.
+- `Bibliografía/`: libros y material de apoyo sobre series de tiempo, inferencia bayesiana y modelos dinámicos.
+- `Scripts/`: códigos en R utilizados para la implementación del proyecto.
+- `Scripts/Algunos Métodos numéricos para aprendizaje/`: scripts complementarios de métodos numéricos revisados en el curso.
 - `Scripts/Scripts Ejemplos Profesor/`: ejemplos de apoyo asociados a contenidos de modelos bayesianos.
 - `Informe_MBML_TMR_SF.pdf`: informe final del proyecto.
 
-## Bibliografia para consulta
+## Bibliografía para consulta
 
-La carpeta `Bibliografía/` contiene textos de apoyo que pueden ser demasiado pesados para subirlos directamente a GitHub. Por ello, el repositorio puede mantenerse liviano dejando las referencias necesarias para buscar los libros, articulos o recursos desde sus editoriales, DOI, bibliotecas digitales o gestores bibliograficos.
+La carpeta `Bibliografía/` contiene textos de apoyo que pueden ser demasiado pesados para subirlos directamente a GitHub. Por ello, el repositorio puede mantenerse liviano dejando las referencias necesarias para buscar los libros, artículos o recursos desde sus editoriales, DOI, bibliotecas digitales o gestores bibliográficos.
 
 Referencias principales utilizadas en el informe y material de apoyo:
 
@@ -114,7 +114,7 @@ Referencias principales utilizadas en el informe y material de apoyo:
 }
 ```
 
-Tambien se puede buscar cada fuente directamente por titulo y autores en Google Scholar, Crossref, WorldCat o en el catalogo de la biblioteca universitaria.
+También se puede buscar cada fuente directamente por título y autores en Google Scholar, Crossref, WorldCat o en el catálogo de la biblioteca universitaria.
 
 ## Script principal
 
@@ -122,22 +122,22 @@ El archivo principal del proyecto es:
 
 [Código Definitivo TMR-SF.R](./Scripts/C%C3%B3digo%20Definitivo%20TMR-SF.R)
 
-Este script desarrolla un flujo secuencial de analisis bayesiano de series de tiempo, incluyendo:
+Este script desarrolla un flujo secuencial de análisis bayesiano de series de tiempo, incluyendo:
 
-- Carga de librerias y bases de datos mediante rutas relativas con `here`.
-- Limpieza y preparacion de las series PSU y PAES.
-- Estandarizacion de las series para facilitar la convergencia MCMC.
+- Carga de librerías y bases de datos mediante rutas relativas con `here`.
+- Limpieza y preparación de las series PSU y PAES.
+- Estandarización de las series para facilitar la convergencia MCMC.
 - Ajuste de un modelo AR(1) bayesiano usando JAGS.
-- Elicitacion de priors informativas para PAES a partir de la posterior obtenida con la serie PSU.
-- Implementacion de una aproximacion bayesiana tipo ARIMA mediante un modelo AR(3) sobre diferencias.
-- Comparacion entre modelos bayesianos AR(1), ARIMA bayesiano y enfoques clasicos.
-- Calculo de metricas de desempeno como MAE y RMSE.
-- Construccion de intervalos HPD e intervalos de prediccion.
-- Diagnostico de convergencia mediante cadenas MCMC y estadistico de Gelman-Rubin.
+- Elicitación de priors informativas para PAES a partir de la posterior obtenida con la serie PSU.
+- Implementación de una aproximación bayesiana tipo ARIMA mediante un modelo AR(3) sobre diferencias.
+- Comparación entre modelos bayesianos AR(1), ARIMA bayesiano y enfoques clásicos.
+- Cálculo de métricas de desempeño como MAE y RMSE.
+- Construcción de intervalos HPD e intervalos de predicción.
+- Diagnóstico de convergencia mediante cadenas MCMC y estadístico de Gelman-Rubin.
 
 ## Base de datos
 
-Las bases utilizadas corresponden a series mensuales de interes de busqueda extraidas desde Google Trends para Chile. Los valores estan normalizados en una escala de 0 a 100, donde 100 representa el punto de mayor popularidad relativa del termino buscado.
+Las bases utilizadas corresponden a series mensuales de interés de búsqueda extraídas desde Google Trends para Chile. Los valores están normalizados en una escala de 0 a 100, donde 100 representa el punto de mayor popularidad relativa del término buscado.
 
 Los archivos principales se encuentran en:
 
@@ -146,25 +146,33 @@ Bases de Datos/PAES.csv
 Bases de Datos/PSU.csv
 ```
 
-La serie PSU se utiliza como fuente historica para aprender la estructura dinamica del interes por la admision universitaria. La serie PAES, al ser mas reciente, se modela incorporando esa informacion historica como prior informativa.
+La serie PSU se utiliza como fuente histórica para aprender la estructura dinámica del interés por la admisión universitaria. La serie PAES, al ser más reciente, se modela incorporando esa información histórica como prior informativa.
 
-## Metodologia
+## Metodología
 
-El proyecto utiliza un enfoque bayesiano para enfrentar un problema de escasez de datos historicos. Primero se ajusta un modelo sobre la serie PSU usando priors vagas. Luego, la distribucion posterior obtenida se usa para construir priors informativas en el modelamiento de la serie PAES.
+El proyecto utiliza un enfoque bayesiano para enfrentar un problema de escasez de datos históricos. Primero se ajusta un modelo sobre la serie PSU usando priors vagas. Luego, la distribución posterior obtenida se usa para construir priors informativas en el modelamiento de la serie PAES.
 
-La implementacion considera modelos autorregresivos estimados mediante MCMC en JAGS. Tambien se compara el enfoque bayesiano con modelos clasicos de series de tiempo implementados con la libreria `forecast`.
+La implementación considera modelos autorregresivos estimados mediante MCMC en JAGS. También se compara el enfoque bayesiano con modelos clásicos de series de tiempo implementados con la librería `forecast`.
 
 ## Resultados principales
 
-El informe concluye que el enfoque bayesiano permite incorporar informacion historica de manera util para modelar una serie naciente como PAES. En particular, el modelo ARIMA bayesiano aproximado mediante AR(3) obtuvo mejor desempeno que el modelo AR(1), con menor MAE y RMSE.
+El informe concluye que el enfoque bayesiano permite incorporar información histórica de manera útil para modelar una serie naciente como PAES. En particular, el modelo ARIMA bayesiano aproximado mediante AR(3) obtuvo mejor desempeño que el modelo AR(1), con menor MAE y RMSE.
 
-Los diagnosticos de convergencia reportados muestran valores de Gelman-Rubin cercanos a 1, lo que indica estabilidad de las cadenas MCMC. Ademas, el modelo bayesiano ARIMA entrego predicciones mas coherentes con el contexto historico de la PAES que algunos enfoques clasicos.
+Los diagnósticos de convergencia reportados muestran valores de Gelman-Rubin cercanos a 1, lo que indica estabilidad de las cadenas MCMC. Además, el modelo bayesiano ARIMA entregó predicciones más coherentes con el contexto histórico de la PAES que algunos enfoques clásicos.
 
 ## Reproducibilidad
 
-El proyecto esta organizado para ejecutarse desde RStudio usando rutas relativas mediante el paquete `here`. Para ello se incluye un archivo `.here` en la raiz del proyecto, lo que permite que las rutas se resuelvan correctamente sin depender de rutas locales especificas del equipo.
+El proyecto está organizado para ejecutarse desde RStudio usando rutas relativas mediante el paquete `here`. Para ello se incluye un archivo `.here` en la raíz del proyecto, lo que permite que las rutas se resuelvan correctamente sin depender de rutas locales específicas del equipo.
 
-Antes de ejecutar el script, se recomienda instalar las librerias requeridas:
+Además de R y RStudio, este proyecto requiere tener instalado **JAGS (Just Another Gibbs Sampler)**, ya que los modelos bayesianos se estiman mediante MCMC usando la librería `rjags`.
+
+JAGS puede descargarse desde:
+
+[https://sourceforge.net/projects/mcmc-jags/](https://sourceforge.net/projects/mcmc-jags/)
+
+Después de instalar JAGS, se recomienda reiniciar RStudio para que R pueda reconocer correctamente la instalación.
+
+Antes de ejecutar el script, se deben instalar las librerías requeridas:
 
 ``` r
 install.packages("dplyr")
