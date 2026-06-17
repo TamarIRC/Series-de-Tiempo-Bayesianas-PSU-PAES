@@ -1,4 +1,4 @@
-# Implementacion de Series de Tiempo Bayesianas en R
+# Implementacion de Series de Tiempo Bayesianas PSU -> PAES
 
 Este repositorio contiene material teorico y practico desarrollado para la asignatura **Modelos Bayesianos en Machine Learning** de la carrera de Ingenieria Estadistica de la Universidad de Santiago de Chile (USACH), correspondiente al periodo Primavera 2025.
 
